@@ -11,97 +11,93 @@ using Zorro.Core;
 
 namespace IMissMyWife
 {
-    [HarmonyPatch(typeof(Item))]
-    internal class Patch
+    [HarmonyPatch(typeof(CharacterItems))]
+    internal static class CharacterItemsPatch
     {
         [HarmonyPrefix]
-        [HarmonyPatch("FinishCastPrimary")]
-        [HarmonyPatch("FinishCastSecondary")]
-        static bool Prefix(Item __instance, ref Character ____holderCharacter)
+        [HarmonyPatch("DoUsing")]
+        internal static bool DoUsingPrefix(CharacterItems __instance, Character ___character)
         {
-            __instance.finishedCast = true;
-            __instance.lastFinishedCast = Time.time;
-            AccessTools.Property(typeof(Item), "castProgress").SetValue(__instance, 0f); //what the fuck is a property
+            if (!___character.data.currentItem) {
+                return false;
+            }
+            if (BingBongState.blacklist.Contains<ushort>(___character.data.currentItem.itemID)) {
+                return true;
+            }
+            if (BingBongState.accepted == ___character.data.currentItem.data.guid)
+            {
+                return true;
+            }
+            else return false;
+        }
+    }
 
-            //find Bing Bong
-            bool bingBongFound = false;
-            
-            //get Bing Bong from inventory
-            for (int i = 0; i < 3; i++) {
-                if (____holderCharacter.player.itemSlots[i].prefab != null && ____holderCharacter.player.itemSlots[i].prefab.GetName() == "BING BONG")
+    [HarmonyPatch(typeof(Action_AskBingBong))]
+    internal static class Action_AskBingBongPatch 
+    {
+        [HarmonyPrefix]
+        [HarmonyPatch("RunAction")]
+        internal static bool RunActionReplacement(Action_AskBingBong __instance, int ___debug, Item ___item, float ___lastAsked)
+        {
+            int num = UnityEngine.Random.Range(0, __instance.responses.Length);
+            if (__instance.debugCycle)
+            {
+                num = ___debug;
+                ___debug++;
+                if (___debug >= __instance.responses.Length)
                 {
-                    bingBongFound = true;
-                    break;
+                    ___debug = 0;
+                }
+            }
+            ___item.photonView.RPC("Ask", RpcTarget.All, new object[]
+            {
+                num,
+                Time.time < ___lastAsked + 1f
+            });
+            if (Time.time > ___lastAsked + 1f)
+            {
+                ___lastAsked = Time.time;
+
+            }
+
+            ItemSlot offerslot = ___item.holderCharacter.player.GetItemSlot(BingBongState.offerslot);
+
+            //Judgement Time
+            
+            if (!offerslot.IsEmpty() && !BingBongState.hasBeenOffered(offerslot.data.guid) && !BingBongState.blacklist.Contains<ushort>(offerslot.prefab.itemID)) {
+                //BingBong said yes
+                if (num <= 8 && num != 6)
+                {
+                    Main.log.LogMessage("Accepted");
+                    BingBongState.accepted = offerslot.data.guid;
+                }
+                //BingBong said no
+                else if (num >= 9 && num <= 17)
+                {
+                    Main.log.LogMessage("Denied");
+                    offerslot.EmptyOut();
+                }
+                //BingBong's not sure
+                else
+                {
+                    Main.log.LogMessage("Unsure");
+                    BingBongState.unsure.Add(offerslot.data.guid);
                 }
             }
 
-            //If no Bing Bong then no IMissMyWife (also some Exceptions)
-            string itemName = __instance.GetName();
-            if (!bingBongFound | itemName == "BING BONG" | itemName == "BACKPACK")
-            {
-                return true;
-            }
-
-            int number = UnityEngine.Random.Range(0, 26);
-
-            GameObject tempBong = PhotonNetwork.Instantiate("0_Items/BingBong", __instance.transform.position, Quaternion.identity, 0, null);
-
-            BingBongMouth tempMouth = tempBong.GetComponent<BingBongMouth>();
-            Item itemBong = tempBong.GetComponent<Item>();
-
-            //local
-
-            //required for bingbong to speak
-            itemBong.holderCharacter = ____holderCharacter;
-
-            //so you can't pick him up
-            itemBong.itemState = ItemState.Held;
-
-            //so you can't collide with him
-            AccessTools.Method(typeof(Item), "SetColliders").Invoke(itemBong, new object[] { false, true, false });
-
-            itemBong.photonView.RPC("SetKinematicRPC", RpcTarget.All, new object[] {
-                true,
-                __instance.transform.position,
-                Quaternion.identity
-            });
-
-            itemBong.photonView.RPC("Ask", RpcTarget.All, new object[] { 
-                number,
-                false
-            });
-
-            Task.Run(async () =>
-            {
-                await Task.Delay(5000); // wait clip length seconds
-                itemBong.StartCoroutine(itemBong.ConsumeDelayed(true));    //delete tempBong
-            });
-
-            /*
-            BingBongMouth bingBongMouth = tempBong.GetComponent<BingBongMouth>();
-            GameObject tempAudio = new GameObject("bingaudio", typeof(AudioSource));
-          
-            tempAudio.GetComponent<AudioSource>().PlayOneShot(bingBongMouth.action.responses[number].sfx.clips[0]);
-            PhotonNetwork.Destroy(tempBong);
-            GameObject.Destroy(tempAudio, 5);
-            */
-
-            //BingBong said yes
-            if (number <= 8 && number != 6)
-            {
-                return true;
-            }
-            //BingBong said no
-            else if (number >= 9 && number <= 17)
-            {
-                __instance.StartCoroutine(__instance.ConsumeDelayed(true)); //delete item
-                return false;
-            }
-            //BingBong's not sure
-            else
-            {
-                return false;
-            }
+            return false;
+        }
+    }
+    [HarmonyPatch(typeof(Campfire))]
+    internal static class CampfirePatch {
+        [HarmonyPrefix]
+        [HarmonyPatch("Interact")]
+        internal static void InteractPrefix(Campfire __instance, Character interactor) {
+            if (__instance.Lit && interactor.data.currentItem != null) {
+                if (BingBongState.unsure.Contains(interactor.data.currentItem.data.guid)) {
+                    BingBongState.unsure.Remove(interactor.data.currentItem.data.guid);
+                }
+            };
         }
     }
 }

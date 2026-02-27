@@ -3,12 +3,16 @@
   "WorkspaceRootPath": "C:\\Users\\conra\\Desktop\\I miss my Wife\\IMissMyWife\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{F8E97D1B-A8B0-4131-962E-4D4DDC15A06A}|IMissMyWife\\IMissMyWife.csproj|c:\\users\\conra\\desktop\\i miss my wife\\imissmywife\\imissmywife\\patch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{F8E97D1B-A8B0-4131-962E-4D4DDC15A06A}|IMissMyWife\\IMissMyWife.csproj|C:\\Users\\conra\\Desktop\\I miss my Wife\\IMissMyWife\\imissmywife\\patch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F8E97D1B-A8B0-4131-962E-4D4DDC15A06A}|IMissMyWife\\IMissMyWife.csproj|solutionrelative:imissmywife\\patch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F8E97D1B-A8B0-4131-962E-4D4DDC15A06A}|IMissMyWife\\IMissMyWife.csproj|C:\\Users\\conra\\Desktop\\I miss my Wife\\IMissMyWife\\imissmywife\\main.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F8E97D1B-A8B0-4131-962E-4D4DDC15A06A}|IMissMyWife\\IMissMyWife.csproj|solutionrelative:imissmywife\\main.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F8E97D1B-A8B0-4131-962E-4D4DDC15A06A}|IMissMyWife\\IMissMyWife.csproj|c:\\users\\conra\\desktop\\i miss my wife\\imissmywife\\imissmywife\\bingbongstate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F8E97D1B-A8B0-4131-962E-4D4DDC15A06A}|IMissMyWife\\IMissMyWife.csproj|solutionrelative:imissmywife\\bingbongstate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,8 +22,21 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "BingBongState.cs",
+              "DocumentMoniker": "C:\\Users\\conra\\Desktop\\I miss my Wife\\IMissMyWife\\IMissMyWife\\BingBongState.cs",
+              "RelativeDocumentMoniker": "IMissMyWife\\BingBongState.cs",
+              "ToolTip": "C:\\Users\\conra\\Desktop\\I miss my Wife\\IMissMyWife\\IMissMyWife\\BingBongState.cs",
+              "RelativeToolTip": "IMissMyWife\\BingBongState.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-25T19:28:56.996Z",
+              "EditorCaption": ""
+            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
@@ -28,7 +45,7 @@
               "RelativeDocumentMoniker": "IMissMyWife\\Patch.cs",
               "ToolTip": "C:\\Users\\conra\\Desktop\\I miss my Wife\\IMissMyWife\\IMissMyWife\\Patch.cs",
               "RelativeToolTip": "IMissMyWife\\Patch.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFsAAAAcAAAAAAAAAA==",
+              "ViewState": "AgIAAEQAAAAAAAAAAAAwwF4AAABYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-02-21T09:58:23.418Z",
               "EditorCaption": ""
@@ -41,9 +58,10 @@
               "RelativeDocumentMoniker": "IMissMyWife\\Main.cs",
               "ToolTip": "C:\\Users\\conra\\Desktop\\I miss my Wife\\IMissMyWife\\IMissMyWife\\Main.cs",
               "RelativeToolTip": "IMissMyWife\\Main.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAsAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-21T09:22:30.627Z"
+              "WhenOpened": "2026-02-21T09:22:30.627Z",
+              "EditorCaption": ""
             }
           ]
         }
